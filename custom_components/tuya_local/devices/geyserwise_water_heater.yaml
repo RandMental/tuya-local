@@ -27,9 +27,10 @@ entities:
       - id: 10
         type: integer
         name: current_temperature
+        unit: C
       - id: 103
         type: integer
-        name: temperature
+        name: set_temperature
         unit: C
         range:
           min: 30
@@ -122,6 +123,7 @@ entities:
         type: integer
         name: collector
         optional: true
+
   - entity: number
     name: Overnight temperature
     category: config
@@ -190,6 +192,18 @@ entities:
     category: diagnostic
     dps:
       - id: 108
+        type: integer
+        name: sensor
+        optional: true
+        unit: C
+        class: measurement
+
+  - entity: sensor
+    name: Geyser temperature
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 10
         type: integer
         name: sensor
         optional: true
